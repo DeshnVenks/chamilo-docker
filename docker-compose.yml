@@ -1,0 +1,45 @@
+services:
+  app:
+    build: .
+    container_name: chamilo-app
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      DATABASE_HOST: db
+      DATABASE_PORT: "3306"
+      DATABASE_NAME: chamilo
+      DATABASE_USER: chamilo
+      DATABASE_PASSWORD: chamilo
+      APP_ENV: prod
+      APP_DEBUG: "0"
+      APP_SECRET: "8f3c2b1a9e7d4f6a8b0c2d4e6f8a1b3c"
+      APP_ENCRYPT_METHOD: bcrypt
+      TRUSTED_PROXIES: "127.0.0.1,REMOTE_ADDR"
+      TRUSTED_HOSTS: "^.*$"
+    volumes:
+      - chamilo_var:/var/www/html/var
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:10.11
+    container_name: chamilo-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpassword
+      MARIADB_DATABASE: chamilo
+      MARIADB_USER: chamilo
+      MARIADB_PASSWORD: chamilo
+    volumes:
+      - chamilo_db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  chamilo_var:
+  chamilo_db:
