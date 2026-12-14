@@ -5,7 +5,7 @@ Aplicacao escolhida: Chamilo LMS 3.0.2
 Repositorio original: https://github.com/chamilo/chamilo-lms
 
 DESCRICAO
-Este repositorio contem o Dockerfile desenvolvido pela equipe e o arquivo docker-compose.yml para executar o Chamilo LMS 3.0.2 com banco MariaDB 10.11 em containers separados.
+Este repositorio contem o Dockerfile e o arquivo docker-compose.yml para executar o Chamilo LMS 3.0.2 com banco MariaDB 10.11 em containers separados.
 
 PRE-REQUISITOS
 Docker e Docker Compose instalados. Nenhuma instalacao nativa de PHP, Apache ou MariaDB e necessaria no host.
